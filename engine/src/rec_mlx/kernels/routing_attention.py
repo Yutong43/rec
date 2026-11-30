@@ -12,7 +12,7 @@ def install(module, profile, post_transform=None):
                 "Own-rank routing requires the expert-team schedule"
             )
             header, body = rank_routing(options["header"], options["source"], profile.mlp_workers)
-            header, body = kv_teams(header, body, profile.workers)
+            header, body = kv_teams(header, body, profile.workers, profile.split_qkv)
             if post_transform is not None:
                 header, body = post_transform(header, body)
             options = dict(options, header=header, source=body)
