@@ -1,3 +1,5 @@
+> **This branch (`m5-ultra-perf`):** rec made correct on Apple M5 Ultra and tuned for it, bit-exact with the native path. Write-up and numbers: [M5-ULTRA.md](M5-ULTRA.md) ([中文](M5-ULTRA.zh-CN.md)).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)"
