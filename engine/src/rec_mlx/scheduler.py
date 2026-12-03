@@ -1,4 +1,5 @@
 import json
+import secrets
 import sys
 import threading
 from dataclasses import asdict
@@ -142,7 +143,9 @@ class Generator(ResponseGenerator):
             top_k=args.sampling.top_k,
             presence_penalty=args.logits.presence_penalty,
             max_tokens=args.max_tokens,
-            seed=self.defaults.seed if args.seed is None else args.seed,
+            # A fixed default seed repeats the same sample on near-identical agent turns and can loop;
+            # a request that wants reproducible output passes its own seed.
+            seed=secrets.randbelow(2**31) if args.seed is None else args.seed,
         )
         ids = request.prompt_tokens
         sm, sequences = ResponseGenerator._make_state_machine(
